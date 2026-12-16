@@ -17,30 +17,6 @@ IEEE SSCS Open-Source Chipathon 2026 submission by **xls-team** (Discord: `propp
 
 ---
 
-## Repository Layout
-
-```text
-chipathon26-megabytebeat/
-├── .gitignore
-├── README.md
-├── info.yaml                               # Chipathon 2026 metadata & 20-pad pinout
-├── lvs_config.json                         # extra_be_checks (wafer.space-run1) LVS config
-├── docs/
-│   └── test_plan.md                        # Post-silicon bring-up & characterization test plan
-├── gds/
-│   └── MegaBytebeatChipathon.gds           # Unfilled single-topcell hardened GDSII
-├── lef/
-│   └── MegaBytebeatChipathon.lef           # Hardened macro abstract LEF
-├── verilog/
-│   └── gl/
-│       └── MegaBytebeatChipathon.pnl.v     # Powered post-PnR gate-level Verilog (.VDD/.VSS)
-└── spice/
-    ├── r2r_ladder_8bit.lvs.spice           # Schematic-derived XR_ LVS SPICE (8-bit R-2R DAC)
-    └── sc_adc_ramp_1ch_8b.spice            # Schematic-derived XR_ LVS SPICE (8-bit ramp ADC)
-```
-
----
-
 ## Signoff Summary
 
 All hardened views on `main` were produced by CI run [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`proppy/ttgf-megabytebeat`, commit `7aed0bc`, LibreLane `3.1.0rc1`, `gf180mcuD` 5.0 V):
