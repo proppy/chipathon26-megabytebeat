@@ -19,8 +19,6 @@ IEEE SSCS Open-Source Chipathon 2026 submission by **xls-team** (Discord: `propp
 
 ## Signoff Summary
 
-All hardened views on `main` were produced by CI run [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`proppy/ttgf-megabytebeat`, commit `7aed0bc`, LibreLane `3.1.0rc1`, `gf180mcuD` 5.0 V):
-
 | Signoff Metric | Result | Gate / Spec |
 |---|---|---|
 | **Top Cell / Die Area** | `MegaBytebeatChipathon`, `896.00 × 760.48 µm` (`681,390 µm²`) | Unfilled, single topcell, `0/0` `PR_bndry` |
@@ -34,7 +32,10 @@ All hardened views on `main` were produced by CI run [`49865806555`](https://git
 | **Antenna** | **0** violating nets, **0** violating pins | 0 violations |
 | **Formal & Post-PnR Sim** | Kepler Formal LEC + SEC equivalent; Verilator + Icarus 4-state + `max_ss`/`min_ff` SDF + `ngspice` AMS co-sim PASS | PASS |
 
-### Artifact Provenance (SHA-256)
+### Artifact Provenance
+
+- **Origin repository**: [`proppy/ttgf-megabytebeat`](https://github.com/proppy/ttgf-megabytebeat) @ [`7aed0bc`](https://github.com/proppy/ttgf-megabytebeat/commit/7aed0bc)
+- **CI run**: [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`LibreLane 3.1.0rc1`, `gf180mcuD` 5.0 V)
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
