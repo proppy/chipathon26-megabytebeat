@@ -11,6 +11,8 @@ IEEE SSCS Open-Source Chipathon 2026 submission by **no-team** (Discord: `proppy
 - **1× 8-bit poly-resistor R-2R audio DAC** (`r2r_ladder_8bit` on `ua[5]`, `20.8 kΩ` output impedance, `8.000 kHz` PCM audio)
 - **24 dedicated per-pin pad-control outputs** (`<name>_PD = 1`, `<name>_PU = 0` via dedicated `tieh`/`tiel` + `buf_4` pairs) for all 12 digital input pads, guaranteeing electrically distinct pins for flattened Magic/Netgen LVS
 
+![MegaBytebeatChipathon dieshot](docs/MegaBytebeatChipathon-dieshot.png)
+
 ---
 
 ## Signoff Summary

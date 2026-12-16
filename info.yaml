@@ -18,12 +18,6 @@ project:
   lvs_ready: true
   # export_control: ""  # Signed Export_Control_GF_Rev8.2.docx provided privately via email to Mitch Bailey
 
-# 20 pins (1 power/ground group):
-#   - 2 power/ground pins (VDD, VSS)
-#   - 12 digital inputs (clk input_schmitt + 11x input_cmos), each paired on the macro with
-#     dedicated <name>_PD (1'b1) and <name>_PU (1'b0) control outputs (24 outputs total)
-#   - 6 contiguous analog pins ("ua[0]".."ua[5]"): 4x 8-bit CV ramp ADCs, 1x 8-bit 1V/Oct
-#     Track Needle ramp ADC, and 1x 8-bit poly-resistor R-2R audio DAC
 pins:
   - name: VDD
     io_type: power

@@ -167,32 +167,34 @@ Every digital input pad (`clk` + 11 `input_cmos`) has its own dedicated `(* keep
 
 ### 7.3 Reference 24-Track Anthology Index
 
-| Track | Name | Canonical Formula (Default Parameters, `adc_en = 0`) |
-|---:|---|---|
-| `0` | The 42 Melody | `t * (42 & t >> 10)` |
-| `1` | Fractal Trees | `t \| t % 255 \| t % 257` |
-| `2` | Untitled (droid) | `(t >> 6 & 1) ? (t >> 5) : (-t >> 4)` |
-| `3` | A Tune to Share | `t * (t >> 9 \| t >> 13) & 16` |
-| `4` | Sierpinski Harmony | `(t * 5 & t >> 7) \| (t * 3 & t >> 10)` |
-| `5` | Algorithmic Symphony #1 | `t * (((t >> 12) \| (t >> 8)) & (63 & (t >> 4)))` |
-| `6` | Lost in Space | `((t * (t >> 8 \| t >> 9) & 46 & t >> 8)) ^ (t & t >> 13 \| t >> 6)` |
-| `7` | Melody Construction | `(t * ((3 + (1 ^ t >> 10 & 5)) * (5 + (3 & t >> 14)))) >> (t >> 8 & 3)` |
-| `8` | CA98 Packed-Hex Sequencer | `t * (0xCA98CA98 >> (t >> 9 & 30) & 15) \| t >> 8` |
-| `9` | Street Surfer | `(t & 4096) ? ((t * (t ^ t % 255) \| (t >> 4)) >> 1) : (t >> 3) \| ((t & 8192) ? t << 2 : t)` |
-| `10` | xpansive + varjohukka | `(t >> 7 \| t \| t >> 6) * 10 + 4 * (t & t >> 13 \| t >> 6)` |
-| `11` | Stimmer's Melody | `(t * (4 \| 7 & t >> 13) >> ((~t >> 11) & 1) & 128) + (t * (t >> 11 & t >> 13) * ((~t >> 9) & 3) & 127)` |
-| `12` | Crowd | `((t << 1) ^ ((t << 1) + (t >> 7) & t >> 12)) \| t >> (4 - (1 ^ 7 & (t >> 19))) \| t >> 7` |
-| `13` | Neurofunk | `t * ((t & 4096 ? t % 65536 < 59392 ? 7 : t & 7 : 16) + (1 & t >> 14)) >> (3 & -t >> (t & 2048 ? 2 : 10)) \| t >> (t & 16384 ? t & 4096 ? 10 : 3 : 2)` |
-| `14` | Aliens Encounter + Drums | `t * (t & 16384 ? 6 : 5) * (4 - (1 & t >> 8)) >> (3 & t >> (t & 4096 ? 2 : 9)) \| t >> (t & 4096 ? 3 : 4)` |
-| `15` | Child Swings | `t >> 9 & 2 * t & 10 * t \| t >> 5 & 6 * t` |
-| `16` | Sierpinski Drums | `(t * 9 & t >> 4 \| t * 5 & t >> 7 \| t * 3 & t / 1024) - 1` |
-| `17` | Tejeez 123 | `t * (((t >> 11) & (t >> 8)) & (123 & (t >> 3)))` |
-| `18` | The 8-Bit Echo | `(t - (t >> 4 & t >> 8) & t >> 12) - 1` |
-| `19` | Hard Level | `t * (t & 16384 ? 7 : 5) * (5 - (3 & t >> 8)) >> (3 & -t >> (t & 4096 ? 2 : 16)) \| t >> (t & 16384 ? t & 4096 ? 3 : 4 : 3)` |
-| `20` | 1st Video #2 | `(t * (t >> 5 \| t >> 8)) >> (t >> 16)` |
-| `21` | 1st Video #3 | `t * ((t >> 9 \| t >> 13) & 25 & t >> 6)` |
-| `22` | **DMM / Scope Ramp (BIST)** | `(t >> a) & 0xFF` (`a = 0` → `31.25 Hz` full-scale 0..255 sawtooth) |
-| `23` | **DMM DC Staircase (BIST)** | `(t >> 8) & 0xFF` (`step_mode = 1, grain_sel = 3` → static DC code, `+1 LSB` per `step_in`) |
+Each track has an 8-second `8.000 kHz` 8-bit PCM reference WAV under [`docs/wav/`](wav/) for bring-up audio correlation (`T2`, `T4`):
+
+| Track | Name | Reference WAV | Canonical Formula (Default Parameters, `adc_en = 0`) |
+|---:|---|---|---|
+| `0` | The 42 Melody | [`track_00_the42melody.wav`](wav/track_00_the42melody.wav) | `t * (42 & t >> 10)` |
+| `1` | Fractal Trees | [`track_01_fractaltrees.wav`](wav/track_01_fractaltrees.wav) | `t \| t % 255 \| t % 257` |
+| `2` | Untitled (droid) | [`track_02_untitleddroid.wav`](wav/track_02_untitleddroid.wav) | `(t >> 6 & 1) ? (t >> 5) : (-t >> 4)` |
+| `3` | A Tune to Share | [`track_03_atunetoshare.wav`](wav/track_03_atunetoshare.wav) | `t * (t >> 9 \| t >> 13) & 16` |
+| `4` | Sierpinski Harmony | [`track_04_sierpinskiharmony.wav`](wav/track_04_sierpinskiharmony.wav) | `(t * 5 & t >> 7) \| (t * 3 & t >> 10)` |
+| `5` | Algorithmic Symphony #1 | [`track_05_viznut_orig.wav`](wav/track_05_viznut_orig.wav) | `t * (((t >> 12) \| (t >> 8)) & (63 & (t >> 4)))` |
+| `6` | Lost in Space | [`track_06_lost_in_space.wav`](wav/track_06_lost_in_space.wav) | `((t * (t >> 8 \| t >> 9) & 46 & t >> 8)) ^ (t & t >> 13 \| t >> 6)` |
+| `7` | Melody Construction | [`track_07_viznut_melody.wav`](wav/track_07_viznut_melody.wav) | `(t * ((3 + (1 ^ t >> 10 & 5)) * (5 + (3 & t >> 14)))) >> (t >> 8 & 3)` |
+| `8` | CA98 Packed-Hex Sequencer | [`track_08_rrrola_ca98.wav`](wav/track_08_rrrola_ca98.wav) | `t * (0xCA98CA98 >> (t >> 9 & 30) & 15) \| t >> 8` |
+| `9` | Street Surfer | [`track_09_street_surfer.wav`](wav/track_09_street_surfer.wav) | `(t & 4096) ? ((t * (t ^ t % 255) \| (t >> 4)) >> 1) : (t >> 3) \| ((t & 8192) ? t << 2 : t)` |
+| `10` | xpansive + varjohukka | [`track_10_viznut_xpansive_varjo.wav`](wav/track_10_viznut_xpansive_varjo.wav) | `(t >> 7 \| t \| t >> 6) * 10 + 4 * (t & t >> 13 \| t >> 6)` |
+| `11` | Stimmer's Melody | [`track_11_stimmer_melody.wav`](wav/track_11_stimmer_melody.wav) | `(t * (4 \| 7 & t >> 13) >> ((~t >> 11) & 1) & 128) + (t * (t >> 11 & t >> 13) * ((~t >> 9) & 3) & 127)` |
+| `12` | Crowd | [`track_12_crowd.wav`](wav/track_12_crowd.wav) | `((t << 1) ^ ((t << 1) + (t >> 7) & t >> 12)) \| t >> (4 - (1 ^ 7 & (t >> 19))) \| t >> 7` |
+| `13` | Neurofunk | [`track_13_neurofunk.wav`](wav/track_13_neurofunk.wav) | `t * ((t & 4096 ? t % 65536 < 59392 ? 7 : t & 7 : 16) + (1 & t >> 14)) >> (3 & -t >> (t & 2048 ? 2 : 10)) \| t >> (t & 16384 ? t & 4096 ? 10 : 3 : 2)` |
+| `14` | Aliens Encounter + Drums | [`track_14_aliens_encounter_drums.wav`](wav/track_14_aliens_encounter_drums.wav) | `t * (t & 16384 ? 6 : 5) * (4 - (1 & t >> 8)) >> (3 & t >> (t & 4096 ? 2 : 9)) \| t >> (t & 4096 ? 3 : 4)` |
+| `15` | Child Swings | [`track_15_child_swings.wav`](wav/track_15_child_swings.wav) | `t >> 9 & 2 * t & 10 * t \| t >> 5 & 6 * t` |
+| `16` | Sierpinski Drums | [`track_16_stephth_drums.wav`](wav/track_16_stephth_drums.wav) | `(t * 9 & t >> 4 \| t * 5 & t >> 7 \| t * 3 & t / 1024) - 1` |
+| `17` | Tejeez 123 | [`track_17_tejeez_123.wav`](wav/track_17_tejeez_123.wav) | `t * (((t >> 11) & (t >> 8)) & (123 & (t >> 3)))` |
+| `18` | The 8-Bit Echo | [`track_18_eight_bit_echo.wav`](wav/track_18_eight_bit_echo.wav) | `(t - (t >> 4 & t >> 8) & t >> 12) - 1` |
+| `19` | Hard Level | [`track_19_hard_level.wav`](wav/track_19_hard_level.wav) | `t * (t & 16384 ? 7 : 5) * (5 - (3 & t >> 8)) >> (3 & -t >> (t & 4096 ? 2 : 16)) \| t >> (t & 16384 ? t & 4096 ? 3 : 4 : 3)` |
+| `20` | 1st Video #2 | [`track_20_tejeez_1st.wav`](wav/track_20_tejeez_1st.wav) | `(t * (t >> 5 \| t >> 8)) >> (t >> 16)` |
+| `21` | 1st Video #3 | [`track_21_visy_1st.wav`](wav/track_21_visy_1st.wav) | `t * ((t >> 9 \| t >> 13) & 25 & t >> 6)` |
+| `22` | **DMM / Scope Ramp (BIST)** | [`track_22_dmm_ramp.wav`](wav/track_22_dmm_ramp.wav) | `(t >> a) & 0xFF` (`a = 0` → `31.25 Hz` full-scale 0..255 sawtooth) |
+| `23` | **DMM DC Staircase (BIST)** | [`track_23_dmm_staircase.wav`](wav/track_23_dmm_staircase.wav) | `(t >> 8) & 0xFF` (`step_mode = 1, grain_sel = 3` → static DC code, `+1 LSB` per `step_in`) |
 
 ### 7.4 Summary Pass / Fail Criteria
 
