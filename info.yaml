@@ -18,7 +18,7 @@ project:
   lvs_ready: true
   # export_control: ""  # Signed Export_Control_GF_Rev8.2.docx provided privately via email to Mitch Bailey
 
-# 20 pins (1 complete power/ground group), fitting Block A's 22 slots (W12-W22, N01-N11):
+# 20 pins (1 power/ground group):
 #   - 2 power/ground pins (VDD, VSS)
 #   - 12 digital inputs (clk input_schmitt + 11x input_cmos), each paired on the macro with
 #     dedicated <name>_PD (1'b1) and <name>_PU (1'b0) control outputs (24 outputs total)

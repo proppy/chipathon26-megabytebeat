@@ -68,12 +68,10 @@ All hardened views on `main` were produced by verified 100% green CI run [`49865
 
 ---
 
-## Integration Readiness (Phase 1 → Phase 2)
+## Macro Interface Notes
 
-- **Phase 1 (Current `main` Package)**:
-  - `MegaBytebeatChipathon` (`896.00 × 760.48 µm`, 20 pads in 1 power/ground group) is classified as **Mixed-Signal** and automatically fits **Block `A`** (`1110 × 1110 µm`, 22 slots `W12–W22, N01–N11`), leaving 2 trailing unused slots (`N10–N11`).
-  - All 44 top-level pins (`VDD`, `VSS`, `ua[0..5]`, 12 digital inputs, and 24 `<name>_PD`/`<name>_PU` outputs) match `info.yaml` with `unmatched = 0`.
-  - **South Analog Pin Routing Note**: `ua[5:0]` are exposed on the South edge on **`Metal2`** (`0.56 µm` width, `y = 0.000..0.560 µm` at `x = 75.04, 224.00, 372.96, 521.92, 670.88, 819.84 µm`). Any wider top-level analog strap connecting to `ua[5:0]` must taper cleanly to `0.56 µm` `Metal2` at the macro boundary.
-  - **Power & Digital Pin Layers**: `VDD` / `VSS` expose `Metal4` + `Metal5` ring/stripe pins (`PDN_ENABLE_PINS: true`); all 12 digital inputs and 24 `<name>_PD`/`<name>_PU` outputs sit grouped on the North edge (`Metal2`, `0.56 µm`, `y = 759.920..760.480 µm`).
-- **Phase 2 (Padframe DEF Abutment)**:
-  - As soon as a Block `A` slot is assigned and `<TEAM>_A.def` (`1110 × 1110 µm`) is generated, `proppy/ttgf-megabytebeat`'s `chipathon/` flow is ready to re-harden directly against `FP_DEF_TEMPLATE: <TEAM>_A.def` (`FP_TEMPLATE_COPY_POWER_PINS: true`, `PDN_ENABLE_PINS: false`) and update `main` with the abutted GDS/LEF/PNL views.
+- **Footprint & Pad Count**: `896.00 × 760.48 µm` mixed-signal macro with **20 external pins** (`VDD`, `VSS`, `clk`, 11× digital inputs, and `ua[5:0]`) plus **24 dedicated `<name>_PD` / `<name>_PU` outputs** (`44` top-level pins total, matching `info.yaml`).
+- **South Analog Pins (`ua[5:0]`)**: Exposed along the South edge on **`Metal2`** (`0.56 µm` width, `y = 0.000..0.560 µm` at `x = 75.04, 224.00, 372.96, 521.92, 670.88, 819.84 µm`).
+- **North Digital & Control Pins**: All 12 digital inputs and 24 `<name>_PD` / `<name>_PU` outputs are grouped on the North edge on **`Metal2`** (`0.56 µm` width, `y = 759.920..760.480 µm`).
+- **Power Pins (`VDD`, `VSS`)**: Exposed on the **`Metal4` + `Metal5`** core ring and stripes.
+- Re-hardening for a specific slot footprint or pin-placement template is supported via [`proppy/ttgf-megabytebeat`](https://github.com/proppy/ttgf-megabytebeat) if needed during integration.
