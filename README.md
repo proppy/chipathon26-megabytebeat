@@ -52,5 +52,3 @@ IEEE SSCS Open-Source Chipathon 2026 submission by **no-team** (Discord: `proppy
 | **Digital Inputs** | `clk`, 11× `input_cmos` | 12 | North | `Metal2` | `0.56 × 0.56 µm` | `y = 759.920..760.480 µm` |
 | **Pad Control** | `<name>_PD`, `<name>_PU` | 24 | North, paired with inputs | `Metal2` | `0.56 × 0.56 µm` | `y = 759.920..760.480 µm` |
 | **Total** | `20` external pads + `24` pad controls | **44** | — | — | `896.00 × 760.48 µm` | Mixed-signal macro |
-
-Re-hardening for a specific slot footprint or pin-placement template is supported via [`proppy/ttgf-megabytebeat`](https://github.com/proppy/ttgf-megabytebeat) if needed during integration.
