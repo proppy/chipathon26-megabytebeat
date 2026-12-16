@@ -48,12 +48,12 @@ All hardened views on `main` were produced by CI run [`49865806555`](https://git
 
 ## Macro Interface Notes
 
-| Pin Group | Pins | Count | Edge | Layer & Geometry |
-|---|---|---:|---|---|
-| **Power** | `VDD`, `VSS` | 2 | Core ring & stripes | `Metal4` + `Metal5` |
-| **Analog** | `ua[5:0]` | 6 | South | `Metal2`, `0.56 µm`, `y = 0.000..0.560 µm`, `x = 75.04, 224.00, 372.96, 521.92, 670.88, 819.84 µm` |
-| **Digital Inputs** | `clk`, 11× `input_cmos` | 12 | North | `Metal2`, `0.56 µm`, `y = 759.920..760.480 µm` |
-| **Pad Control** | `<name>_PD`, `<name>_PU` | 24 | North, paired with inputs | `Metal2`, `0.56 µm`, `y = 759.920..760.480 µm` |
-| **Total** | `20` external pads + `24` pad controls | **44** | — | `896.00 × 760.48 µm` mixed-signal macro |
+| Pin Group | Pins | Count | Edge | Layer | Geometry |
+|---|---|---:|---|---|---|
+| **Power** | `VDD`, `VSS` | 2 | Core ring & stripes | `Metal4` + `Metal5` | PDN ring & mesh |
+| **Analog** | `ua[5:0]` | 6 | South | `Metal2` | `0.56 µm`, `y = 0.000..0.560 µm`, `x = 75.04, 224.00, 372.96, 521.92, 670.88, 819.84 µm` |
+| **Digital Inputs** | `clk`, 11× `input_cmos` | 12 | North | `Metal2` | `0.56 µm`, `y = 759.920..760.480 µm` |
+| **Pad Control** | `<name>_PD`, `<name>_PU` | 24 | North, paired with inputs | `Metal2` | `0.56 µm`, `y = 759.920..760.480 µm` |
+| **Total** | `20` external pads + `24` pad controls | **44** | — | — | `896.00 × 760.48 µm` mixed-signal macro |
 
 Re-hardening for a specific slot footprint or pin-placement template is supported via [`proppy/ttgf-megabytebeat`](https://github.com/proppy/ttgf-megabytebeat) if needed during integration.
