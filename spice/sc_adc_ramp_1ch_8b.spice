@@ -1,0 +1,51 @@
+* Self-contained 8-bit resistive-summing ramp ADC channel macro (sc_adc_ramp_1ch_8b)
+.SUBCKT sc_adc_ramp_1ch_8b VDD VSS step[7] step[6] step[5] step[4] step[3] step[2] step[1] step[0] adc_in cmp
+X_TIEL term_tie VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__tiel
+X_TERM term_tie term_drv VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE0 step[0] pre_drv_0 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B0 pre_drv_0 in_drv_0 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE1 step[1] pre_drv_1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B1 pre_drv_1 in_drv_1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE2 step[2] pre_drv_2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B2 pre_drv_2 in_drv_2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE3 step[3] pre_drv_3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B3 pre_drv_3 in_drv_3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE4 step[4] pre_drv_4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B4 pre_drv_4 in_drv_4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE5 step[5] pre_drv_5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B5 pre_drv_5 in_drv_5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE6 step[6] pre_drv_6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B6 pre_drv_6 in_drv_6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X_PRE7 step[7] pre_drv_7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X_B7 pre_drv_7 in_drv_7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+XR_term_0 term_drv n_term_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_term_1 n_term_mid tap_0 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_0_0 in_drv_0 n_b0_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_0_1 n_b0_mid tap_0 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_0_2 tap_0 tap_1 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_1_0 in_drv_1 n_b1_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_1_1 n_b1_mid tap_1 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_1_2 tap_1 tap_2 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_2_0 in_drv_2 n_b2_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_2_1 n_b2_mid tap_2 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_2_2 tap_2 tap_3 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_3_0 in_drv_3 n_b3_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_3_1 n_b3_mid tap_3 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_3_2 tap_3 tap_4 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_4_0 in_drv_4 n_b4_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_4_1 n_b4_mid tap_4 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_4_2 tap_4 tap_5 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_5_0 in_drv_5 n_b5_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_5_1 n_b5_mid tap_5 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_5_2 tap_5 tap_6 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_6_0 in_drv_6 n_b6_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_6_1 n_b6_mid tap_6 VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_6_2 tap_6 vsum VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+XR_r2r_7_0 in_drv_7 n_b7_mid VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_7_1 n_b7_mid vsum VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=19.8e-6
+XR_r2r_7_2 vsum adc_in VSS ppolyf_u_1k_6p0 r_width=1.0e-6 r_length=20.0e-6
+X_TIEL_C cmp_lo VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__tiel
+X_CMP vsum vsum cmp_lo cmp_raw VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+X_INV_CMP cmp_raw cmp_mid VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__inv_1
+X_POST cmp_mid cmp VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__buf_2
+.ENDS sc_adc_ramp_1ch_8b

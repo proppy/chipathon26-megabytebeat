@@ -1,0 +1,67 @@
+# ----- ------ ----- ----- ------ ----- ----- ------ -----
+# Chipathon 2026: Project configuration
+# LICENSE: Apache License Version 2.0
+# http://www.apache.org/licenses/
+# ----- ------ ----- ----- ------ ----- ----- ------ -----
+
+# Data is pulled from the main branch of this repository.
+
+project:
+  title: "MegaBytebeatChipathon"
+  team: "xls-team"
+  discord: "proppy"
+  description: "5.0 V GF180MCU mixed-signal 24-track bytebeat audio synthesizer macro (5x 8-bit ramp ADCs + 1x 8-bit R-2R audio DAC)"
+  lvs_config: "lvs_config.json"
+  gf_def_ready: true
+  ws_def_ready: false
+  drc_ready: true
+  lvs_ready: true
+  # export_control: ""  # Signed Export_Control_GF_Rev8.2.docx provided privately via email to Mitch Bailey
+
+# 20 pins (1 complete power/ground group), fitting Block A's 22 slots (W12-W22, N01-N11):
+#   - 2 power/ground pins (VDD, VSS)
+#   - 12 digital inputs (clk input_schmitt + 11x input_cmos), each paired on the macro with
+#     dedicated <name>_PD (1'b1) and <name>_PU (1'b0) control outputs (24 outputs total)
+#   - 6 contiguous analog pins ("ua[0]".."ua[5]"): 4x 8-bit CV ramp ADCs, 1x 8-bit 1V/Oct
+#     Track Needle ramp ADC, and 1x 8-bit poly-resistor R-2R audio DAC
+pins:
+  - name: VDD
+    io_type: power
+  - name: VSS
+    io_type: ground
+  - name: clk
+    io_type: input_schmitt
+  - name: rst_n
+    io_type: input_cmos
+  - name: ena
+    io_type: input_cmos
+  - name: adc_en
+    io_type: input_cmos
+  - name: needle_en
+    io_type: input_cmos
+  - name: track_up
+    io_type: input_cmos
+  - name: track_down
+    io_type: input_cmos
+  - name: step_in
+    io_type: input_cmos
+  - name: step_mode
+    io_type: input_cmos
+  - name: t_reset
+    io_type: input_cmos
+  - name: grain_up
+    io_type: input_cmos
+  - name: grain_down
+    io_type: input_cmos
+  - name: "ua[0]"
+    io_type: analog
+  - name: "ua[1]"
+    io_type: analog
+  - name: "ua[2]"
+    io_type: analog
+  - name: "ua[3]"
+    io_type: analog
+  - name: "ua[4]"
+    io_type: analog
+  - name: "ua[5]"
+    io_type: analog

@@ -1,0 +1,18 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Local DRC / LVS / extraction scratch outputs
+work/
+lvs_work/
+drc_work/
+*.ext
+*.lyrdb
+*.log
+*.out
+
+# Privacy guardrail: never commit Export Control forms or personal documents
+*.docx
+*.pdf

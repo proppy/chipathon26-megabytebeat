@@ -1,0 +1,36 @@
+{
+  "STD_CELL_LIBRARY": "gf180mcu_fd_sc_mcu7t5v0",
+  "INCLUDE_CONFIGS": [
+    "$LVS_ROOT/tech/$PDK/lvs_config.base.json"
+  ],
+  "TOP_SOURCE": "MegaBytebeatChipathon",
+  "TOP_LAYOUT": "$TOP_SOURCE",
+  "EXTRACT_FLATGLOB": [
+    ""
+  ],
+  "EXTRACT_ABSTRACT": [
+    ""
+  ],
+  "LVS_FLATTEN": [
+    "gf180mcu_fd_sc_mcu7t5v0__tiel",
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_4",
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_20",
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1",
+    "gf180mcu_fd_sc_mcu7t5v0__buf_2"
+  ],
+  "LVS_NOFLATTEN": [
+    ""
+  ],
+  "LVS_IGNORE": [
+    ""
+  ],
+  "LVS_SPICE_FILES": [
+    "$UPRJ_ROOT/spice/r2r_ladder_8bit.lvs.spice",
+    "$UPRJ_ROOT/spice/sc_adc_ramp_1ch_8b.spice"
+  ],
+  "LVS_VERILOG_FILES": [
+    "$UPRJ_ROOT/verilog/gl/MegaBytebeatChipathon.pnl.v"
+  ],
+  "LAYOUT_FILE": "$UPRJ_ROOT/gds/$TOP_LAYOUT.gds"
+}
