@@ -1,5 +1,7 @@
 # MegaBytebeatChipathon
 
+[![chipathon](https://github.com/proppy/ttgf-megabytebeat/actions/workflows/chipathon.yaml/badge.svg)](https://github.com/proppy/ttgf-megabytebeat/actions/workflows/chipathon.yaml)
+
 IEEE SSCS Open-Source Chipathon 2026 submission by **xls-team** (Discord: `proppy`).
 
 **`MegaBytebeatChipathon`** is a 5.0 V GF180MCU (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0`) mixed-signal 24-track algorithmic bytebeat audio synthesizer macro combining:
@@ -39,11 +41,11 @@ chipathon26-megabytebeat/
 
 ---
 
-## Verified Signoff Summary
+## Signoff Summary
 
-All hardened views on `main` were produced by verified 100% green CI run [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`proppy/ttgf-megabytebeat`, commit `7aed0bc`, LibreLane `3.1.0rc1`, `gf180mcuD` 5.0 V):
+All hardened views on `main` were produced by CI run [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`proppy/ttgf-megabytebeat`, commit `7aed0bc`, LibreLane `3.1.0rc1`, `gf180mcuD` 5.0 V):
 
-| Signoff Metric | Verified Result | Gate / Spec |
+| Signoff Metric | Result | Gate / Spec |
 |---|---|---|
 | **Top Cell / Die Area** | `MegaBytebeatChipathon`, `896.00 × 760.48 µm` (`681,390 µm²`) | Unfilled, single topcell, `0/0` `PR_bndry` |
 | **Core Area / Utilization** | `582,992 µm²`; `63.48%` total (`61.83%` stdcell) | `21,126` stdcells, `6` analog macros, `227` DFFs |
@@ -54,7 +56,7 @@ All hardened views on `main` were produced by verified 100% green CI run [`49865
 | **DRC (Magic + KLayout)** | **0** Magic DRC, **0** KLayout DRC (`gf180mcu.drc` `decks=all,-cup,-density,-dummy`), **0** Illegal Overlaps | 0 errors |
 | **LVS & XOR** | **0** LVS errors (`Circuits match uniquely.` — LibreLane + zero-blackbox flattened Netgen LVS), **0** XOR diffs | 0 errors |
 | **Antenna** | **0** violating nets, **0** violating pins | 0 violations |
-| **Formal & Post-PnR Sim** | Kepler Formal LEC + SEC equivalent; Verilator + Icarus 4-state + `max_ss`/`min_ff` SDF + `ngspice` AMS co-sim PASS | 100% PASS |
+| **Formal & Post-PnR Sim** | Kepler Formal LEC + SEC equivalent; Verilator + Icarus 4-state + `max_ss`/`min_ff` SDF + `ngspice` AMS co-sim PASS | PASS |
 
 ### Artifact Provenance (SHA-256)
 
