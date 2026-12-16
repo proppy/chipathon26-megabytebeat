@@ -8,7 +8,7 @@
 
 project:
   title: "MegaBytebeatChipathon"
-  team: "xls-team"
+  team: "no-team"
   discord: "proppy"
   description: "5.0 V GF180MCU mixed-signal 24-track bytebeat audio synthesizer macro (5x 8-bit ramp ADCs + 1x 8-bit R-2R audio DAC)"
   lvs_config: "lvs_config.json"

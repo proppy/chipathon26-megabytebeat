@@ -2,7 +2,7 @@
 
 [![chipathon](https://github.com/proppy/ttgf-megabytebeat/actions/workflows/chipathon.yaml/badge.svg)](https://github.com/proppy/ttgf-megabytebeat/actions/workflows/chipathon.yaml)
 
-IEEE SSCS Open-Source Chipathon 2026 submission by **xls-team** (Discord: `proppy`).
+IEEE SSCS Open-Source Chipathon 2026 submission by **no-team** (Discord: `proppy`).
 
 **`MegaBytebeatChipathon`** is a 5.0 V GF180MCU (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0`) mixed-signal 24-track algorithmic bytebeat audio synthesizer macro combining:
 - An `8.000 MHz` dual-tap integrated clock-gating (ICG) divider (`/25` → `320.000 kHz` ADC ramp clock; `/250` → `32.000 kHz` synthesizer clock → `/4` = `8.000 kHz` audio PCM sample rate)

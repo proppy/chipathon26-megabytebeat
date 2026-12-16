@@ -1,7 +1,7 @@
 # Post-Silicon Bring-Up & Characterization Test Plan — `MegaBytebeatChipathon`
 
 **Project**: `MegaBytebeatChipathon`  
-**Team**: `xls-team` (Discord: `proppy`)  
+**Team**: `no-team` (Discord: `proppy`)  
 **Target Technology**: GlobalFoundries GF180MCU D (`180 nm`, `5.0 V`, `gf180mcu_fd_sc_mcu7t5v0`)  
 **Package / Pad Count**: IEEE SSCS Chipathon 2026 (`20` pads, `1` power/ground domain)  
 **Verified Signoff Baseline**: CI Run [`49865806555`](https://github.com/proppy/ttgf-megabytebeat/actions/runs/49865806555) (`proppy/ttgf-megabytebeat`, commit `7aed0bc`)
